@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Start From Here — Wireframes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; padding: 0; background: #f0eee9; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  body { overflow: hidden; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="shared.jsx"></script>
+<script type="text/babel" src="screens-a.jsx"></script>
+<script type="text/babel" src="screens-b.jsx"></script>
+
+<script type="text/babel">
+const PHONE_W = 300;
+const PHONE_H = 600;
+
+function App() {
+  return (
+    <DesignCanvas
+      title="Start From Here"
+      subtitle="Atlas Obscura running routes — lo-fi wireframes · 6 screens, 3 directions each"
+    >
+      <DCSection id="permissions" title="1 · Permissions" subtitle="First-run location request">
+        <DCArtboard id="perm-a" label="A · Bottom sheet" width={PHONE_W} height={PHONE_H}><PermA /></DCArtboard>
+        <DCArtboard id="perm-b" label="B · Editorial" width={PHONE_W} height={PHONE_H}><PermB /></DCArtboard>
+        <DCArtboard id="perm-c" label="C · Card on map" width={PHONE_W} height={PHONE_H}><PermC /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="home" title="2 · Home / Start" subtitle="Map, hotel label, draggable pin">
+        <DCArtboard id="home-a" label="A · Map-first" width={PHONE_W} height={PHONE_H}><HomeA /></DCArtboard>
+        <DCArtboard id="home-b" label="B · Editorial split" width={PHONE_W} height={PHONE_H}><HomeB /></DCArtboard>
+        <DCArtboard id="home-c" label="C · Pure map + pin" width={PHONE_W} height={PHONE_H}><HomeC /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="prefs" title="3 · Route Preferences" subtitle="Distance + mood">
+        <DCArtboard id="pref-a" label="A · Sheet over map" width={PHONE_W} height={PHONE_H}><PrefA /></DCArtboard>
+        <DCArtboard id="pref-b" label="B · Stacked moods" width={PHONE_W} height={PHONE_H}><PrefB /></DCArtboard>
+        <DCArtboard id="pref-c" label="C · Grid tiles" width={PHONE_W} height={PHONE_H}><PrefC /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="loading" title="4 · Generating Routes" subtitle="Alive, map-focused waits">
+        <DCArtboard id="load-a" label="A · Map tracing" width={PHONE_W} height={PHONE_H}><LoadA /></DCArtboard>
+        <DCArtboard id="load-b" label="B · Editorial wait" width={PHONE_W} height={PHONE_H}><LoadB /></DCArtboard>
+        <DCArtboard id="load-c" label="C · Skeleton cards" width={PHONE_W} height={PHONE_H}><LoadC /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="results" title="5 · Route Results" subtitle="Three loops to choose from">
+        <DCArtboard id="res-a" label="A · Editorial stack" width={PHONE_W} height={PHONE_H}><ResultsA /></DCArtboard>
+        <DCArtboard id="res-b" label="B · All-on-map" width={PHONE_W} height={PHONE_H}><ResultsB /></DCArtboard>
+        <DCArtboard id="res-c" label="C · Swipe carousel" width={PHONE_W} height={PHONE_H}><ResultsC /></DCArtboard>
+      </DCSection>
+
+      <DCSection id="detail" title="6 · Route Detail" subtitle="‘What you'll pass’ is the heart">
+        <DCArtboard id="det-a" label="A · Map hero + list" width={PHONE_W} height={PHONE_H}><DetailA /></DCArtboard>
+        <DCArtboard id="det-b" label="B · Editorial-first" width={PHONE_W} height={PHONE_H}><DetailB /></DCArtboard>
+        <DCArtboard id="det-c" label="C · Tabbed" width={PHONE_W} height={PHONE_H}><DetailC /></DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

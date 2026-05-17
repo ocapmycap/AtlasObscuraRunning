@@ -1,0 +1,54 @@
+```mermaid
+flowchart TD
+    A[iOS App Launch] --> B[User Sets Start Location]
+    B --> C[User Chooses Distance + Route Mood]
+
+    C --> D[Build Route Candidate Requests]
+    D --> E1[ORS Round-Trip API<br/>Seed 1]
+    D --> E2[ORS Round-Trip API<br/>Seed 2]
+    D --> E3[ORS Round-Trip API<br/>Seed 3]
+    D --> E4[ORS Round-Trip API<br/>Seed 4]
+    D --> E5[ORS Round-Trip API<br/>Seed 5]
+
+    E1 --> F[Candidate Route Set]
+    E2 --> F
+    E3 --> F
+    E4 --> F
+    E5 --> F
+
+    F --> G[Basic Route Filters]
+    G --> G1[Reject Heavy Out-and-Back]
+    G --> G2[Reject Bad Distance Match]
+
+    G1 --> H[Filtered Routes]
+    G2 --> H
+
+    H --> I[Build Route Corridor / Bounding Box]
+    I --> J[Overpass API]
+
+    J --> K[Nearby OSM Features]
+    K --> K1[Parks + Green Spaces]
+    K --> K2[Waterways + Coastline]
+    K --> K3[Footpaths + Trails]
+
+    H --> L[Route Scoring]
+    K --> L
+
+    L --> M[Best Route Selection]
+
+    M --> N[AI Summary Request]
+    K --> N
+
+    N --> O[Route Name + Description + Notes]
+
+    M --> P[Map Rendering Data]
+    O --> P
+
+    P --> Q[iOS Route Preview Screen]
+    Q --> R{User Accepts?}
+
+    R -->|Yes| S[Show Final Route Detail]
+    R -->|No| T[Regenerate / Change Preferences]
+    T --> C
+```
+
