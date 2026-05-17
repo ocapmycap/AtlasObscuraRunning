@@ -23,7 +23,8 @@ The app's visual tone: editorial, cartographic, warm, understated. Not a fitness
 
 | Topic | Value |
 | ----- | ----- |
-| Primary color | Muted neutral with one warm accent (exact value TBD) |
+| Primary color | Atlas Obscura forest green — H: 0.454, S: 0.710, B: 0.365 (RGB 0.106 / 0.365 / 0.294) |
+| Accent color  | Warm amber — H: 0.085, S: 0.700, B: 0.880 |
 | Font (body) | Readable editorial typeface (TBD — consider Georgia or a humanist sans) |
 | Font (mono) | N/A |
 | Component library | Native SwiftUI — no third-party UI library |
