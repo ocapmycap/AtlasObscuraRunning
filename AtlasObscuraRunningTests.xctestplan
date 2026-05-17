@@ -1,0 +1,30 @@
+{
+  "configurations" : [
+    {
+      "id" : "127CD3CA-540F-4B51-8975-9F557ED786AC",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:AtlasObscuraRunning.xcodeproj",
+      "identifier" : "A95E17D62FBA5D360014E352",
+      "name" : "AtlasObscuraRunning"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:AtlasObscuraRunning.xcodeproj",
+        "identifier" : "A95E17E32FBA5D380014E352",
+        "name" : "AtlasObscuraRunningTests"
+      }
+    }
+  ],
+  "version" : 1
+}

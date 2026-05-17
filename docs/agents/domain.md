@@ -4,6 +4,7 @@ How engineering skills should consume this repo's domain documentation.
 
 ## Before exploring, read these
 
+- **`PLAN.md`** at the repo root — ordered build steps with done conditions, design constraints per screen, and design system usage. Read this first for any feature work.
 - **`PROJECT.md`** at the repo root — primary domain context: domain model, tech stack, repo structure, architecture, key decisions.
 - **`HANDOFF.md`** at the repo root — current-session state: what's broken, what's in progress, the immediate next step.
 - **`PROGRESS.md`** at the repo root — longitudinal log. Read for historical context.

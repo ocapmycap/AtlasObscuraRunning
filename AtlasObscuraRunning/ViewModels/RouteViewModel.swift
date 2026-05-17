@@ -8,10 +8,15 @@ final class RouteViewModel {
     var selectedCandidate: RouteCandidate?
     var isGenerating: Bool = false
 
+    private let generateDelay: TimeInterval
+
+    init(generateDelay: TimeInterval = 2.0) {
+        self.generateDelay = generateDelay
+    }
+
     func generateRoutes() {
         isGenerating = true
-        // TODO: Replace with real route generation
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + generateDelay) {
             self.candidates = MockData.routeCandidates
             self.isGenerating = false
         }

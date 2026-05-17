@@ -27,6 +27,7 @@
 		A95E17D72FBA5D360014E352 /* AtlasObscuraRunning.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AtlasObscuraRunning.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A95E17E42FBA5D380014E352 /* AtlasObscuraRunningTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AtlasObscuraRunningTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A95E17EE2FBA5D380014E352 /* AtlasObscuraRunningUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AtlasObscuraRunningUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A970DAC02FBA6947000E2C23 /* AtlasObscuraRunningTests.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; path = AtlasObscuraRunningTests.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,6 +76,7 @@
 		A95E17CE2FBA5D360014E352 = {
 			isa = PBXGroup;
 			children = (
+				A970DAC02FBA6947000E2C23 /* AtlasObscuraRunningTests.xctestplan */,
 				A95E17D92FBA5D360014E352 /* AtlasObscuraRunning */,
 				A95E17E72FBA5D380014E352 /* AtlasObscuraRunningTests */,
 				A95E17F12FBA5D380014E352 /* AtlasObscuraRunningUITests */,
@@ -472,10 +474,13 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.bwlane.AtlasObscuraRunningTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AtlasObscuraRunning.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AtlasObscuraRunning";
 			};
 			name = Debug;
@@ -493,10 +498,13 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.bwlane.AtlasObscuraRunningTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AtlasObscuraRunning.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AtlasObscuraRunning";
 			};
 			name = Release;
@@ -512,10 +520,13 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.bwlane.AtlasObscuraRunningUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = AtlasObscuraRunning;
 			};
 			name = Debug;
@@ -531,10 +542,13 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.bwlane.AtlasObscuraRunningUITests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
 				TEST_TARGET_NAME = AtlasObscuraRunning;
 			};
 			name = Release;
