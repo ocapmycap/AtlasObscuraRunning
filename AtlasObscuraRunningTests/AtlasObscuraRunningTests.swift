@@ -13,9 +13,9 @@ struct RouteViewModelTests {
     }
 
     // Cycle 2
-    @Test func isNotGeneratingInitially() {
+    @Test func generationStateIsIdleInitially() {
         let vm = RouteViewModel()
-        #expect(vm.isGenerating == false)
+        #expect(vm.generationState == .idle)
     }
 
     // Cycle 3
@@ -26,20 +26,20 @@ struct RouteViewModelTests {
         #expect(vm.selectedCandidate?.id == candidate.id)
     }
 
-    // Cycle 4 — uses a long delay so isGenerating stays true during the assertion
-    @Test func generateRoutes_setsIsGeneratingImmediately() {
+    // Cycle 4 — uses a long delay so state stays .generating during the assertion
+    @Test func generateRoutes_setsGeneratingStateImmediately() {
         let vm = RouteViewModel(generateDelay: 60)
         vm.generateRoutes()
-        #expect(vm.isGenerating == true)
+        #expect(vm.generationState == .generating)
     }
 
     // Cycle 5
-    @Test func generateRoutes_populatesCandidatesAndClearsFlag() async throws {
+    @Test func generateRoutes_populatesCandidatesAndSetsReady() async throws {
         let vm = RouteViewModel(generateDelay: 0.05)
         vm.generateRoutes()
         try await Task.sleep(for: .milliseconds(200))
         #expect(!vm.candidates.isEmpty)
-        #expect(vm.isGenerating == false)
+        #expect(vm.generationState == .ready)
     }
 
     private func makeCandidate() -> RouteCandidate {

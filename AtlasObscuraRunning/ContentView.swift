@@ -13,16 +13,12 @@ struct ContentView: View {
     @State private var routeViewModel = RouteViewModel()
     @State private var navigationPath: [AppRoute] = []
     @State private var startLocation: StartLocation = MockData.startLocation
-    @State private var isLocationApproved = false
 
     var body: some View {
         @Bindable var routeVM = routeViewModel
 
-        if !isLocationApproved {
-            // Step 3 will call onPermissionGranted only after CLAuthorizationStatus confirms access.
-            PermissionsView(onPermissionGranted: {
-                isLocationApproved = true
-            })
+        if locationViewModel.authorizationStatus == .notDetermined {
+            PermissionsView(onAllowTapped: { locationViewModel.requestPermission() })
         } else {
             NavigationStack(path: $navigationPath) {
                 StartLocationView(
@@ -46,7 +42,7 @@ struct ContentView: View {
                         RouteGenerationView(
                             startLocation: startLocation,
                             preferences: routeViewModel.preferences,
-                            isGenerating: routeViewModel.isGenerating,
+                            generationState: routeViewModel.generationState,
                             onComplete: {
                                 navigationPath.append(.routeResults)
                             }

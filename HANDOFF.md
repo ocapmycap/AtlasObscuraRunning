@@ -6,7 +6,7 @@
 
 ## Current state
 
-Foundation complete and ViewModels have full test coverage (10 passing tests). All source files are in the Xcode project and compile clean. No screens are implemented yet — all views are stubs. Next work is the navigation shell (`ContentView.swift`), then building screens in order per `PLAN.md`.
+Steps 1–3 complete. Navigation shell is live, PermissionsView is fully implemented and working (system dialog fires, delegate updates `authorizationStatus`, ContentView transitions reactively). Design rule established: no raw booleans. Logging infrastructure in place. Next work is `StartLocationView` (Step 4).
 
 ---
 
@@ -14,25 +14,36 @@ Foundation complete and ViewModels have full test coverage (10 passing tests). A
 
 | Item | Status |
 | ---- | ------ |
-| Claude Code docs scaffold (PROJECT.md, PROGRESS.md, HANDOFF.md, STYLE_GUIDE.md, PLAN.md, docs/agents/) | ✅ Done |
-| `BrandColors.swift` — 5 roles, light + dark, Atlas Obscura green (H: 0.454) | ✅ Done |
-| Data models — `RouteMood`, `RoutePreferences`, `RouteCandidate`, `PointOfInterest`, `StartLocation` | ✅ Done |
-| Mock data — 3 `RouteCandidate`s, 5 `PointOfInterest`s, NYC `StartLocation` | ✅ Done |
-| ViewModels — `LocationViewModel`, `RouteViewModel` (with 2s mock delay) | ✅ Done |
-| View stubs — all 9 screens created as compilable placeholders | ✅ Done |
-| Xcode project wired — all files added to target, `Cmd+B` clean | ✅ Done |
-| ViewModel test coverage — 10 tests across `RouteViewModel` and `LocationViewModel`, all green | ✅ Done |
-| Test target platform fixed — aligned to iOS (was defaulting to macOS) | ✅ Done |
+| Claude Code docs scaffold | ✅ Done |
+| `BrandColors.swift` — 5 roles, light + dark | ✅ Done |
+| Data models + mock data | ✅ Done |
+| ViewModels — `LocationViewModel`, `RouteViewModel` | ✅ Done |
+| View stubs — all 9 screens | ✅ Done |
+| Xcode project wired, compiles clean | ✅ Done |
+| ViewModel test coverage — 10 tests, all green | ✅ Done |
+| Step 2: Navigation shell — `AppRoute` enum, `NavigationStack`, ViewModels injected at root | ✅ Done |
+| Step 3: `PermissionsView` — full-screen, Atlas Obscura tone, reactive on `CLAuthorizationStatus` | ✅ Done |
+| Design rule: no raw booleans — `RouteGenerationState` enum, `MoodCard.selectedMood` | ✅ Done |
+| `Logger+Categories.swift` — 4 categories; `LocationViewModel` decorated with permission lifecycle logs | ✅ Done |
+| Build fix: `NSLocationWhenInUseUsageDescription` added to build settings | ✅ Done |
+
+---
+
+## Key architectural decisions made this session
+
+- **ContentView gates on `locationViewModel.authorizationStatus == .notDetermined`** — no auxiliary boolean. When the system dialog is answered (any outcome), `CLLocationManagerDelegate` fires, `authorizationStatus` updates via `@Observable`, ContentView re-renders automatically.
+- **No raw `Bool` state** — state is either a dynamic service property or a purpose-built enum. See `STYLE_GUIDE.md`.
+- **`LocationManaging` protocol** — test seam for `CLLocationManager`. Tests call delegate methods directly on `LocationViewModel` with a dummy manager; the VM reads from `self.manager` rather than the passed argument.
 
 ---
 
 ## Open items carried forward
 
-- [ ] Step 2: App navigation shell (`ContentView.swift`) — `NavigationStack`, enum-driven destinations, inject ViewModels
-- [ ] Step 3: `PermissionsView` — full-screen, single CTA, triggers `CLLocationManager` request
+- [x] Step 2: App navigation shell
+- [x] Step 3: `PermissionsView`
 - [ ] Step 4: `StartLocationView` — MapKit full-screen, draggable pin, reverse geocode
 - [ ] Step 5: `RoutePreferencesView` + `MoodCard` — distance slider, 3 mood cards, Generate button
-- [ ] Step 6: `RouteGenerationView` — animated route traces on map, auto-advances when `isGenerating` flips
+- [ ] Step 6: `RouteGenerationView` — animated route traces, auto-advances on `.ready`
 - [ ] Step 7: `RouteResultsView` + `RouteCandidateCard` — 3 editorial cards with map thumbnails
 - [ ] Step 8: `RouteDetailView` + `PointOfInterestCard` — large map, WhatYoullPass list, Start Run CTA
 - [ ] Step 9: End-to-end smoke test on simulator
@@ -41,4 +52,4 @@ Foundation complete and ViewModels have full test coverage (10 passing tests). A
 
 ## Immediate next step
 
-Step 2 — wire `ContentView.swift` with a `NavigationStack` and enum-driven destinations. See `PLAN.md` for full spec.
+Step 4 — `StartLocationView`: full-screen `Map` (iOS 17 API, edge-to-edge), draggable pin centered on `startLocation.coordinate`, reverse geocode on drag end via `CLGeocoder`, bottom card with "Continue". See `PLAN.md` for full spec.

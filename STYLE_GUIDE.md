@@ -41,6 +41,26 @@ The app's visual tone: editorial, cartographic, warm, understated. Not a fitness
 
 ---
 
+## State management
+
+Raw `Bool` state is forbidden. State must either:
+
+1. **Make a dynamic call** — derive the value from a typed service property (e.g., `locationViewModel.authorizationStatus == .authorizedWhenInUse`).
+2. **Use a purpose-built type** — an enum whose cases name what the domain *is*, not what a boolean would be called.
+
+```swift
+// Wrong
+var isGenerating: Bool = false
+
+// Right
+enum RouteGenerationState { case idle, generating, ready }
+var generationState: RouteGenerationState = .idle
+```
+
+The same rule applies to view inputs: prefer passing a domain value the view can compare against rather than a pre-computed boolean (e.g., `selectedMood: RouteMood` instead of `isSelected: Bool`).
+
+---
+
 ## Commit message format
 
 ```

@@ -1,12 +1,18 @@
 import Foundation
 import Observation
 
+enum RouteGenerationState: Equatable {
+    case idle
+    case generating
+    case ready
+}
+
 @Observable
 final class RouteViewModel {
     var preferences: RoutePreferences = RoutePreferences()
     var candidates: [RouteCandidate] = []
     var selectedCandidate: RouteCandidate?
-    var isGenerating: Bool = false
+    var generationState: RouteGenerationState = .idle
 
     private let generateDelay: TimeInterval
 
@@ -15,10 +21,10 @@ final class RouteViewModel {
     }
 
     func generateRoutes() {
-        isGenerating = true
+        generationState = .generating
         DispatchQueue.main.asyncAfter(deadline: .now() + generateDelay) {
             self.candidates = MockData.routeCandidates
-            self.isGenerating = false
+            self.generationState = .ready
         }
     }
 

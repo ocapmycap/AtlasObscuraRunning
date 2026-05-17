@@ -60,4 +60,46 @@ TDD session covering ViewModel behavior before building the navigation shell. `L
 
 ### What remains
 
-- Steps 2–9 per `PLAN.md`: navigation shell → permissions → start location → preferences → generation → results → detail → smoke test.
+- Steps 3–9 per `PLAN.md`: permissions → start location → preferences → generation → results → detail → smoke test.
+
+---
+
+## 2026-05-17 — Navigation shell (Step 2)
+
+### What changed
+
+- Implemented `ContentView.swift`: `AppRoute` enum (4 cases), `NavigationStack` with typed path, `@State` ViewModels injected at root.
+- Gate condition uses `@State var isLocationApproved` — PermissionsView is shown until the callback fires, not until `CLAuthorizationStatus` changes. This keeps ContentView decoupled from the permission lifecycle; Step 3 will call `onPermissionGranted` only after the system dialog is answered.
+- `RouteGenerationView` stub updated with `isGenerating: Bool` and `onComplete: () -> Void`; auto-advances via `.onChange`.
+- `PermissionsView` stub updated with a temporary "Allow Location" button so the full stub flow is walkable.
+
+### Why it changed
+
+Navigation shell is the prerequisite for all screen work. Initial gate used `@State var isLocationApproved: Bool` — subsequently removed in favour of observing `locationViewModel.authorizationStatus` directly (see Step 3 entry).
+
+### What remains
+
+- Steps 3–9 per `PLAN.md`: permissions → start location → preferences → generation → results → detail → smoke test.
+
+---
+
+## 2026-05-17 — PermissionsView + design rule + logging (Steps 3 + cross-cutting)
+
+### What changed
+
+- Implemented `PermissionsView`: full-screen `BrandColors.surface` background, `map.fill` icon, exploratory copy, full-width primary CTA. Interface is `onAllowTapped: () -> Void` only — ContentView gates reactively on `locationViewModel.authorizationStatus == .notDetermined`, no auxiliary boolean needed.
+- Removed `@State var isLocationApproved` from `ContentView` — gate is now purely `authorizationStatus == .notDetermined`. When the system dialog is answered (any outcome), the delegate fires, `authorizationStatus` propagates via `@Observable`, and ContentView re-renders.
+- Added `NSLocationWhenInUseUsageDescription` to build settings (`INFOPLIST_KEY_NSLocationWhenInUseUsageDescription`) — was missing, causing iOS to silently drop `requestWhenInUseAuthorization()` calls.
+- **Design rule — no raw booleans:** `RouteViewModel.isGenerating: Bool` replaced by `RouteGenerationState` enum (`.idle / .generating / .ready`); `MoodCard.isSelected: Bool` replaced by `selectedMood: RouteMood` (card computes selection internally). Rule documented in `STYLE_GUIDE.md`.
+- Created `Logging/Logger+Categories.swift` — 4 categories: `location`, `routing`, `navigation`, `viewCycle`.
+- Decorated `LocationViewModel` with permission lifecycle log statements (init status, request called, authorization change with before/after). Used to diagnose the missing plist key.
+- Updated `RouteGenerationView` to use `generationState: RouteGenerationState` instead of `isGenerating: Bool`.
+- Updated all 10 tests to use `generationState` enum assertions.
+
+### Why it changed
+
+PermissionsView is the entry point. The plist key omission was diagnosed via OSLog — `requestPermission()` was being called (logged) but no authorization change followed (delegate never fired). The no-raw-booleans rule was established after noticing `isGenerating: Bool` and `isSelected: Bool` scattered across the codebase — enum state is more expressive and survives future state additions without breaking callers.
+
+### What remains
+
+- Steps 4–9 per `PLAN.md`: start location → preferences → generation → results → detail → smoke test.

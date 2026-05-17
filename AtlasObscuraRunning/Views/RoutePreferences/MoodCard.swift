@@ -2,8 +2,10 @@ import SwiftUI
 
 struct MoodCard: View {
     var mood: RouteMood
-    var isSelected: Bool
+    var selectedMood: RouteMood
     var onTap: () -> Void = {}
+
+    private var isSelected: Bool { mood == selectedMood }
 
     var body: some View {
         // TODO: Implement mood card with title, tagline, and selection state
@@ -13,9 +15,9 @@ struct MoodCard: View {
 
 #Preview {
     HStack {
-        MoodCard(mood: .efficient, isSelected: true)
-        MoodCard(mood: .green, isSelected: false)
-        MoodCard(mood: .waterfront, isSelected: false)
+        MoodCard(mood: .efficient, selectedMood: .efficient)
+        MoodCard(mood: .green, selectedMood: .efficient)
+        MoodCard(mood: .waterfront, selectedMood: .efficient)
     }
     .padding()
 }
