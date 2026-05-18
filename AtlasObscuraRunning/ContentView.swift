@@ -50,6 +50,7 @@ struct ContentView: View {
                     case .routeResults:
                         RouteResultsView(
                             candidates: routeViewModel.candidates,
+                            startLocation: startLocation,
                             onSelect: { candidate in
                                 routeViewModel.select(candidate)
                                 navigationPath.append(.routeDetail)
