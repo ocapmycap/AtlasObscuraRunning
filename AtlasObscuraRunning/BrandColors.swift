@@ -3,6 +3,7 @@ import UIKit
 
 // All colors are anchored to the Atlas Obscura brand green (H: 0.454, 163.6°).
 // Accent is a warm amber (H: 0.085) — the editorial complement to deep forest green.
+@MainActor
 enum BrandColors {
 
     // The Atlas Obscura forest green. Use for primary buttons, active states, key UI chrome.
