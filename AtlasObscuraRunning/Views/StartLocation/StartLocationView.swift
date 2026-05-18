@@ -17,14 +17,16 @@ struct StartLocationView: View {
     }
 
     var body: some View {
-        Map(position: $cameraPosition)
-            .ignoresSafeArea()
-            .overlay { pinOverlay }
-            .overlay(alignment: .bottom) { continueCard }
-            .toolbar(.hidden, for: .navigationBar)
+        GeometryReader { geo in
+            Map(position: $cameraPosition)
+                .ignoresSafeArea()
+                .overlay { pinOverlay(in: geo.size) }
+                .overlay(alignment: .bottom) { continueCard }
+                .toolbar(.hidden, for: .navigationBar)
+        }
     }
 
-    private var pinOverlay: some View {
+    private func pinOverlay(in screenSize: CGSize) -> some View {
         VStack(spacing: 6) {
             Image(systemName: "mappin.circle.fill")
                 .font(.system(size: 44))
@@ -37,7 +39,7 @@ struct StartLocationView: View {
                             dragOffset = value.translation
                         }
                         .onEnded { value in
-                            if let coord = coordinate(for: value.translation) {
+                            if let coord = coordinate(for: value.translation, in: screenSize) {
                                 Task { await vm.pinMoved(to: coord) }
                                 withAnimation(.easeOut(duration: 0.25)) {
                                     cameraPosition = .region(MKCoordinateRegion(
@@ -97,11 +99,10 @@ struct StartLocationView: View {
     }
 
     // Converts a drag translation to a map coordinate by scaling against the current region span.
-    private func coordinate(for translation: CGSize) -> CLLocationCoordinate2D? {
+    private func coordinate(for translation: CGSize, in screenSize: CGSize) -> CLLocationCoordinate2D? {
         guard let region = cameraPosition.region else { return nil }
-        let screen = UIScreen.main.bounds.size
-        let latOffset = -region.span.latitudeDelta * (translation.height / screen.height)
-        let lonOffset = region.span.longitudeDelta * (translation.width / screen.width)
+        let latOffset = -region.span.latitudeDelta * (translation.height / screenSize.height)
+        let lonOffset = region.span.longitudeDelta * (translation.width / screenSize.width)
         return CLLocationCoordinate2D(
             latitude: region.center.latitude + latOffset,
             longitude: region.center.longitude + lonOffset

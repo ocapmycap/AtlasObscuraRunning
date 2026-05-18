@@ -1,21 +1,23 @@
 import Foundation
 import CoreLocation
+import MapKit
 import Observation
 
-// Cycle 11 GREEN: hold startLocation from init
-// Cycle 13 GREEN: Geocoding protocol added — returns a label string directly, hiding CLPlacemark complexity
 protocol Geocoding {
     func labelForLocation(_ location: CLLocation) async throws -> String?
 }
 
-extension CLGeocoder: Geocoding {
+struct MapKitGeocoder: Geocoding {
     func labelForLocation(_ location: CLLocation) async throws -> String? {
-        try await withCheckedThrowingContinuation { continuation in
-            reverseGeocodeLocation(location) { placemarks, error in
-                if let error { continuation.resume(throwing: error) }
-                else { continuation.resume(returning: placemarks?.first?.name) }
-            }
-        }
+        let request = MKLocalSearch.Request()
+        request.naturalLanguageQuery = "\(location.coordinate.latitude),\(location.coordinate.longitude)"
+        request.region = MKCoordinateRegion(
+            center: location.coordinate,
+            latitudinalMeters: 1000,
+            longitudinalMeters: 1000
+        )
+        let response = try await MKLocalSearch(request: request).start()
+        return response.mapItems.first?.name
     }
 }
 
@@ -27,7 +29,7 @@ final class StartLocationViewModel {
 
     init(
         startLocation: StartLocation,
-        geocoder: any Geocoding = CLGeocoder(),
+        geocoder: any Geocoding = MapKitGeocoder(),
         onContinue: @escaping (StartLocation) -> Void
     ) {
         self.startLocation = startLocation
@@ -35,8 +37,6 @@ final class StartLocationViewModel {
         self.onContinue = onContinue
     }
 
-    // Cycle 12 GREEN: update coordinate
-    // Cycle 13 GREEN: geocode and update label; Cycle 14: try? silences throw, leaving label unchanged
     func pinMoved(to coordinate: CLLocationCoordinate2D) async {
         startLocation.coordinate = coordinate
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
@@ -45,7 +45,6 @@ final class StartLocationViewModel {
         }
     }
 
-    // Cycle 15 GREEN: call through to onContinue
     func continueWithCurrentLocation() {
         onContinue(startLocation)
     }
