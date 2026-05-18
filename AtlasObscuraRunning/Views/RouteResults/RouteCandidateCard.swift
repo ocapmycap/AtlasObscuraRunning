@@ -15,7 +15,7 @@ struct RouteCandidateCard: View {
                 Text(candidate.name)
                     .font(.headline)
                     .foregroundStyle(BrandColors.onSurface(colorScheme))
-                Text(distanceLabel)
+                Text(candidate.distanceLabel)
                     .font(.subheadline)
                     .foregroundStyle(BrandColors.secondary(colorScheme))
                 Text(candidate.summary)
@@ -39,13 +39,6 @@ struct RouteCandidateCard: View {
         ))), interactionModes: [])
         .frame(height: 120)
         .clipShape(RoundedRectangle(cornerRadius: 10))
-    }
-
-    private var distanceLabel: String {
-        let km = candidate.distanceKm.truncatingRemainder(dividingBy: 1) == 0
-            ? "\(Int(candidate.distanceKm))"
-            : String(format: "%.1f", candidate.distanceKm)
-        return "\(km) km • ~\(candidate.estimatedMinutes) min"
     }
 
     private var tagsRow: some View {

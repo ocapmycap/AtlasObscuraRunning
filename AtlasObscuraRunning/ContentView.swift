@@ -58,7 +58,7 @@ struct ContentView: View {
                         )
                     case .routeDetail:
                         if let candidate = routeViewModel.selectedCandidate {
-                            RouteDetailView(candidate: candidate)
+                            RouteDetailView(candidate: candidate, startLocation: startLocation)
                         }
                     }
                 }

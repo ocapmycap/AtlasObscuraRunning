@@ -14,4 +14,11 @@ struct RouteCandidate: Identifiable {
     var estimatedMinutes: Int {
         Int((distanceKm / 6.0) * 60)
     }
+
+    var distanceLabel: String {
+        let km = distanceKm.truncatingRemainder(dividingBy: 1) == 0
+            ? "\(Int(distanceKm))"
+            : String(format: "%.1f", distanceKm)
+        return "\(km) km • ~\(estimatedMinutes) min"
+    }
 }
