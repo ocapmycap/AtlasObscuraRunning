@@ -22,30 +22,19 @@ Before starting any step, read `PROJECT.md` for domain vocabulary and `HANDOFF.m
 | Step 5 | `RoutePreferencesView` + `MoodCard` — distance slider, 3 mood cards, Generate Routes CTA. `RoutePreferences.distanceLabel` TDD cycles 16–18. |
 | Step 6 | `RouteGenerationView` — full-screen Map, sonar pulsing indicator, "Finding your route…" glass card, auto-advances on `generationState == .ready` |
 | Step 7 | `RouteResultsView` + `RouteCandidateCard` — editorial header, `LazyVStack` of cards with non-interactive map thumbnail, tag pills, back navigation |
-| Step 8 | `RouteDetailView` + `PointOfInterestCard` — GeometryReader 55/45 map/scroll split, edge-to-edge Map, gradient stats overlay, "What you'll pass" list, Start Run CTA pinned via `safeAreaInset` |
+| Step 8 | `RouteDetailView` + `PointOfInterestCard` — GeometryReader 55/45 map/scroll split, gradient stats overlay, "What you'll pass" list, Start Run CTA pinned via `safeAreaInset` |
+| Step 9 | End-to-end smoke test — full flow walkable, no crashes or stuck screens |
+| Polish | Mock waypoints — 3 distinct Manhattan loops added to all 3 candidates |
+| Polish | Route polylines on `RouteDetailView` (auto-fit camera) and `RouteCandidateCard` thumbnails |
+| Polish | Animated polyline draw-on — `interpolatedRouteCoordinates` + `withAnimation(.easeInOut(duration: 1.5))` on appear |
+| Polish | POI annotations — `star.circle.fill` `Annotation` views on `RouteDetailView` map |
+| Polish | Start Run → Apple Maps walking directions from current location to route start |
 
 ---
 
 ## Remaining steps
 
----
-
-### Step 9 — End-to-end smoke test
-
-Walk the full flow on device or simulator:
-
-1. Launch → Permissions modal appears.
-2. Grant location → Start Location map appears, pin on current location.
-3. Drag pin → label updates.
-4. Tap Continue → Route Preferences.
-5. Adjust slider, select mood.
-6. Tap Generate Routes → loading animation plays → auto-advances.
-7. Three route cards appear → tap one.
-8. Route Detail appears with map, stats, WhatYoullPass list, Start Run button.
-
-Fix any navigation dead-ends or layout breaks found during this pass.
-
-**Done when:** Full flow is walkable without crashes or stuck screens.
+None — prototype is complete and demo-ready.
 
 ---
 

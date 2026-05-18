@@ -6,7 +6,7 @@
 
 ## Current state
 
-Steps 1–8 complete. Full flow is built end-to-end: Permissions → Start Location → Route Preferences → Route Generation → Route Results → Route Detail. 18 tests, all green. Only remaining work is Step 9: end-to-end smoke test on simulator.
+All 9 steps complete. App is demo-ready. Full flow is built and polished: Permissions → Start Location → Route Preferences → Route Generation → Route Results → Route Detail. 18 tests, all green.
 
 ---
 
@@ -32,13 +32,20 @@ Steps 1–8 complete. Full flow is built end-to-end: Permissions → Start Locat
 | Step 5: `RoutePreferencesView` — distance label, slider, mood section, Generate Routes CTA | ✅ Done |
 | Step 5: `MoodCard` — selected/unselected states, primary/surface colors, tagline | ✅ Done |
 | Step 5: `RoutePreferences.distanceLabel` — TDD cycles 16–18, pace formula 5.625 min/km | ✅ Done |
-| iOS 26 deprecation fixes — `CLGeocoder` → `MapKitGeocoder` (MKLocalSearch), `UIScreen.main` → `GeometryReader`, `placemark.name` → `mapItem.name` | ✅ Done |
+| iOS 26 deprecation fixes — `CLGeocoder` → `MapKitGeocoder`, `UIScreen.main` → `GeometryReader`, `placemark.name` → `mapItem.name` | ✅ Done |
 | Step 6: `RouteGenerationView` — full-screen Map, sonar pulsing indicator, auto-advances on `.ready` | ✅ Done |
 | Step 7: `RouteResultsView` — editorial header, `LazyVStack` of cards, back navigation | ✅ Done |
-| Step 7: `RouteCandidateCard` — name, distance label, summary, tag pills, non-interactive map thumbnail | ✅ Done |
+| Step 7: `RouteCandidateCard` — name, distance label, summary, tag pills, non-interactive map thumbnail with route polyline | ✅ Done |
 | `RouteCandidate.distanceLabel` — moved from card to model, same pattern as `RoutePreferences` | ✅ Done |
-| Step 8: `RouteDetailView` — `GeometryReader` 55/45 split, edge-to-edge Map, gradient stats overlay, WhatYoullPass scroll, Start Run CTA pinned via `safeAreaInset` | ✅ Done |
+| Step 8: `RouteDetailView` — GeometryReader 55/45 split, Map, gradient stats overlay, WhatYoullPass scroll, Start Run CTA | ✅ Done |
 | Step 8: `PointOfInterestCard` — horizontal layout, 60×60 placeholder thumbnail, name + 2-line description | ✅ Done |
+| Mock waypoints — 3 distinct Manhattan loops (Quiet Loop / Green Circuit / River Run) | ✅ Done |
+| Route polyline on `RouteDetailView` — auto-fit camera to waypoint bounds | ✅ Done |
+| Route polyline on `RouteCandidateCard` thumbnails | ✅ Done |
+| POI annotations — `Annotation` with `star.circle.fill` in `BrandColors.accent` on `RouteDetailView` map | ✅ Done |
+| Animated polyline draw-on — `routeProgress` state + `interpolatedRouteCoordinates` eases in over 1.5s | ✅ Done |
+| Start Run → Apple Maps — `MKMapItem.forCurrentLocation()` + start coordinate, walking directions | ✅ Done |
+| Step 9: End-to-end smoke test — full flow walkable, no crashes | ✅ Done |
 
 ---
 
@@ -50,36 +57,16 @@ Steps 1–8 complete. Full flow is built end-to-end: Permissions → Start Locat
 - **`Geocoding` protocol** — deep module: returns `String?` label directly. `MapKitGeocoder` uses `MKLocalSearch` with coordinate string query. `MockGeocoder` in tests is trivial. `CLGeocoder` was deprecated in iOS 26; this seam made the swap a one-file change.
 - **`StartLocationViewModel` owns `onContinue`** — view creates VM via `@State` in `init`; `onContinue` closure stored in VM, not the view.
 - **`distanceLabel` on model, not view** — both `RoutePreferences` and `RouteCandidate` expose `distanceLabel` as a pure computed property. TDD-tested on `RoutePreferences` (cycles 16–18).
-- **`startLocation` threaded through navigation** — `RouteResultsView` and `RouteDetailView` both receive `startLocation: StartLocation` for map centering (waypoints are empty in mock data).
-- **Non-interactive maps use `interactionModes: []`** — `RouteCandidateCard` and `RouteDetailView` map thumbnails/headers use `Map(position: .constant(...), interactionModes: [])`.
-- **`RouteDetailView` layout** — `GeometryReader` + `VStack` for 55/45 map/scroll split; `.ignoresSafeArea(edges: .top)` for edge-to-edge map; `safeAreaInset(edge: .bottom)` pins Start Run button without blocking scroll content.
+- **`startLocation` threaded through navigation** — `RouteResultsView` and `RouteDetailView` both receive `startLocation: StartLocation` for map centering.
+- **Non-interactive maps use `interactionModes: []`** — `RouteCandidateCard` thumbnails and `RouteDetailView` map use `Map(position: .constant(...), interactionModes: [])`.
+- **`RouteDetailView` layout** — `GeometryReader` + `VStack` for 55/45 map/scroll split; `safeAreaInset(edge: .bottom)` pins Start Run button without blocking scroll content.
+- **Animated polyline draw-on** — `routeProgress: Double` state animated via `withAnimation(.easeInOut(duration: 1.5))` on `.onAppear`. `interpolatedRouteCoordinates` sub-segment interpolates between waypoints so the animation is smooth within each segment, not just waypoint-to-waypoint.
+- **POI annotations** — `Annotation` views inside `Map { }` content builder, one per `PointOfInterest`. Uses `star.circle.fill` in `BrandColors.accent` to distinguish from standard map pins.
+- **Start Run handoff** — `MKMapItem.openMaps(with: [.forCurrentLocation(), destination], launchOptions: walking)`. Multi-waypoint handoff was attempted but Apple Maps renders each coordinate as an isolated "Unknown Location" pin rather than a connected route.
 - **Never edit `project.pbxproj` by hand** — project uses `PBXFileSystemSynchronizedRootGroup`; new files are auto-included.
 
 ---
 
 ## Open items carried forward
 
-- [x] Step 2: App navigation shell
-- [x] Step 3: `PermissionsView`
-- [x] Step 4: `StartLocationView` — MapKit full-screen, draggable pin, reverse geocode
-- [x] Step 5: `RoutePreferencesView` + `MoodCard` — distance slider, 3 mood cards, Generate button
-- [x] Step 6: `RouteGenerationView` — pulsing indicator, auto-advances on `.ready`
-- [x] Step 7: `RouteResultsView` + `RouteCandidateCard` — 3 editorial cards with map thumbnails
-- [x] Step 8: `RouteDetailView` + `PointOfInterestCard` — large map, WhatYoullPass list, Start Run CTA
-- [ ] Step 9: End-to-end smoke test on simulator
-
----
-
-## Immediate next step
-
-Step 9 — walk the full flow on simulator:
-1. Launch → Permissions modal
-2. Grant location → Start Location map, pin on current location
-3. Drag pin → label updates
-4. Tap Continue → Route Preferences
-5. Adjust slider, select mood
-6. Tap Generate Routes → loading animation plays → auto-advances
-7. Three route cards appear → tap one
-8. Route Detail: map, stats overlay, WhatYoullPass list, Start Run button
-
-Fix any navigation dead-ends or layout breaks found during this pass.
+All steps complete. No open items.
