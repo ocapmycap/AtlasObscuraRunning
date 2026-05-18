@@ -35,8 +35,13 @@ struct RouteCandidateCard: View {
     private var mapThumbnail: some View {
         Map(position: .constant(.region(MKCoordinateRegion(
             center: startLocation.coordinate,
-            span: MKCoordinateSpan(latitudeDelta: 0.04, longitudeDelta: 0.04)
-        ))), interactionModes: [])
+            span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+        ))), interactionModes: []) {
+            if !candidate.waypoints.isEmpty {
+                MapPolyline(coordinates: candidate.waypoints)
+                    .stroke(BrandColors.primary(colorScheme), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+            }
+        }
         .frame(height: 120)
         .clipShape(RoundedRectangle(cornerRadius: 10))
     }

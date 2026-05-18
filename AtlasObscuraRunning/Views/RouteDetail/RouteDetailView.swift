@@ -17,17 +17,42 @@ struct RouteDetailView: View {
                 }
             }
         }
-        .ignoresSafeArea(edges: .top)
         .safeAreaInset(edge: .bottom) { startRunButton }
-        .toolbar(.hidden, for: .navigationBar)
+        .navigationTitle(candidate.name)
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var mapSection: some View {
-        Map(position: .constant(.region(MKCoordinateRegion(
-            center: startLocation.coordinate,
-            span: MKCoordinateSpan(latitudeDelta: 0.04, longitudeDelta: 0.04)
-        ))), interactionModes: [])
+        Map(position: .constant(.region(routeRegion)), interactionModes: []) {
+            if !candidate.waypoints.isEmpty {
+                MapPolyline(coordinates: candidate.waypoints)
+                    .stroke(BrandColors.primary(colorScheme), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+            }
+        }
         .overlay(alignment: .bottom) { statsOverlay }
+    }
+
+    private var routeRegion: MKCoordinateRegion {
+        let waypoints = candidate.waypoints
+        guard !waypoints.isEmpty else {
+            return MKCoordinateRegion(
+                center: startLocation.coordinate,
+                span: MKCoordinateSpan(latitudeDelta: 0.04, longitudeDelta: 0.04)
+            )
+        }
+        let lats = waypoints.map(\.latitude)
+        let lons = waypoints.map(\.longitude)
+        let center = CLLocationCoordinate2D(
+            latitude: ((lats.min()! + lats.max()!) / 2),
+            longitude: ((lons.min()! + lons.max()!) / 2)
+        )
+        return MKCoordinateRegion(
+            center: center,
+            span: MKCoordinateSpan(
+                latitudeDelta: (lats.max()! - lats.min()!) * 1.5,
+                longitudeDelta: (lons.max()! - lons.min()!) * 1.5
+            )
+        )
     }
 
     private var statsOverlay: some View {
