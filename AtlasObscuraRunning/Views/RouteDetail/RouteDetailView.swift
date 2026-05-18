@@ -6,6 +6,7 @@ struct RouteDetailView: View {
     var startLocation: StartLocation
 
     @Environment(\.colorScheme) var colorScheme
+    @State private var routeProgress: Double = 0
 
     var body: some View {
         GeometryReader { geo in
@@ -20,16 +21,50 @@ struct RouteDetailView: View {
         .safeAreaInset(edge: .bottom) { startRunButton }
         .navigationTitle(candidate.name)
         .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 1.5)) {
+                routeProgress = 1.0
+            }
+        }
     }
 
     private var mapSection: some View {
         Map(position: .constant(.region(routeRegion)), interactionModes: []) {
-            if !candidate.waypoints.isEmpty {
-                MapPolyline(coordinates: candidate.waypoints)
+            if interpolatedRouteCoordinates.count >= 2 {
+                MapPolyline(coordinates: interpolatedRouteCoordinates)
                     .stroke(BrandColors.primary(colorScheme), style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+            }
+            ForEach(candidate.pointsOfInterest) { poi in
+                Annotation(poi.name, coordinate: poi.coordinate, anchor: .bottom) {
+                    Image(systemName: "star.circle.fill")
+                        .font(.title3)
+                        .foregroundStyle(BrandColors.accent(colorScheme))
+                        .background(.white)
+                        .clipShape(Circle())
+                }
             }
         }
         .overlay(alignment: .bottom) { statsOverlay }
+    }
+
+    // Interpolates between waypoints so the draw-on animates smoothly within each segment.
+    private var interpolatedRouteCoordinates: [CLLocationCoordinate2D] {
+        let waypoints = candidate.waypoints
+        guard waypoints.count >= 2, routeProgress > 0 else { return [] }
+        let totalSegments = Double(waypoints.count - 1)
+        let drawn = min(routeProgress * totalSegments, totalSegments)
+        let fullSegments = Int(drawn)
+        let fraction = drawn - Double(fullSegments)
+        var result = Array(waypoints.prefix(fullSegments + 1))
+        if fraction > 0, fullSegments < waypoints.count - 1 {
+            let a = waypoints[fullSegments]
+            let b = waypoints[fullSegments + 1]
+            result.append(CLLocationCoordinate2D(
+                latitude:  a.latitude  + (b.latitude  - a.latitude)  * fraction,
+                longitude: a.longitude + (b.longitude - a.longitude) * fraction
+            ))
+        }
+        return result
     }
 
     private var routeRegion: MKCoordinateRegion {
