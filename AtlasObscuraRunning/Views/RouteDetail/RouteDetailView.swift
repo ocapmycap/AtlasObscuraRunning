@@ -97,7 +97,7 @@ struct RouteDetailView: View {
     }
 
     private var startRunButton: some View {
-        Button { } label: {
+        Button { openInMaps() } label: {
             Text("Start Run")
                 .font(.headline)
                 .foregroundStyle(.white)
@@ -109,6 +109,14 @@ struct RouteDetailView: View {
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
         .background(BrandColors.surface(colorScheme))
+    }
+
+    private func openInMaps() {
+        let destination = MKMapItem(placemark: MKPlacemark(coordinate: startLocation.coordinate))
+        destination.name = "Start: \(candidate.name)"
+        MKMapItem.openMaps(with: [.forCurrentLocation(), destination], launchOptions: [
+            MKLaunchOptionsDirectionsModeKey: MKLaunchOptionsDirectionsModeWalking
+        ])
     }
 }
 
